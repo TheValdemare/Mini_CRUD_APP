@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add user</title>
+</head>
+<body>
+    <h2>Add user:</h2>
+
+    {% if error %}
+        <p style="color:red">{{ error }}</p>
+    {% endif %}
+
+    {% if success %}
+        <p style="color:green">{{ success }}</p>
+    {% endif %}
+
+    <form method="POST">
+        <label>Nickname:</label><br>
+        <input type="text" name="Nickname"><br><br>
+    {% if nickname_error %}
+        <p style="color:red">{{ nickname_error }}</p>
+    {% endif %}
+
+        <label>Email:</label><br>
+        <input type="text" name="Email" min="0"><br><br>
+    {% if email_error %}
+        <p style="color:red">{{ email_error }}</p>
+    {% endif %}
+
+        <label>Password:</label><br>
+        <input type="text" name="Password"><br><br>
+    {% if password_error %}
+        <p style="color:red">{{ password_error }}</p>
+    {% endif %}
+
+        <button type="submit">Register User</button>
+    </form>
+</body>
+</html>
